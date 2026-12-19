@@ -86,14 +86,15 @@ def find_stack( d1, fn_out, L_Nchain=[] ):
         
         # pca0 and pca2 for each rbody
         idx_body0 = \
-               [ i for i in range(283-267,287-267+1)] \
-            +  [ i for i in range(294-267,299-267+1)] \
-            +  [ i for i in range(302-267,304-267+1)] \
-            +  [ i for i in range(311-267,319-267+1)] \
-            +  [ i for i in range(325-267,329-267+1)] \
-            +  [ i for i in range(333-267,343-267+1)] \
-            +  [ i for i in range(346-267,348-267+1)] \
-            +  [ i for i in range(354-267,358-267+1)]
+               [ i for i in range(273-267,275-267+1)] \
+            +  [ i for i in range(280-267,285-267+1)] \
+            +  [ i for i in range(292-267,293-267+1)] \
+            +  [ i for i in range(296-267,300-267+1)] \
+            +  [ i for i in range(306-267,308-267+1)] \
+            +  [ i for i in range(311-267,315-267+1)] \
+            +  [ i for i in range(321-267,336-267+1)] \
+            +  [ i for i in range(343-267,347-267+1)] \
+            +  [ i for i in range(353-267,358-267+1)]
         idx_body0 = (np.array(idx_body0) + 1 ) #.tolist()
 
         # find local xyz for consitituent particles in each rbody
@@ -178,8 +179,8 @@ if __name__ == '__main__' :
     start = timer.perf_counter()
     #d1.read_all_lmp( 'rigid_slab.dump')
     #L_fn_in = [ f'../2rigid_beta_only_3pb/rigid_slab{i}_uconn.gsd' for i in range(0,8) ]
-    fn_in = '../pure_v2/rigid_slab1.gsd'
-    fn_out = '../pure_v2/trj_slab1_stack.dump'
+    fn_in = '../pure/rigid_slab0.gsd'
+    fn_out = '../pure/trj_slab0_stack.dump'
     d_traj = prep_traj( fn_in, [[100, 148+1]], 1300 , 1)
     _ = find_stack(d_traj, fn_out,  [[100, 148+1]] )
     stop  = timer.perf_counter()
